@@ -32,7 +32,7 @@ If you use this component at x-domain environment, you have to prepare [helper p
 ```
 
 ```javascript
-    var uploader = new ne.component.Uploader({
+    var uploader = new tui.component.Uploader({
         url: {
             send: "http://fe.nhnent.com/etc/etc/uploader/uploader.php",
             remove: "http://fe.nhnent.com/etc/etc/uploader/remove.php"
@@ -56,8 +56,8 @@ If you use this component at x-domain environment, you have to prepare [helper p
 
 You can also use template options.
 
-```
-    var uploader = new ne.component.Uploader({
+```javascript
+    var uploader = new tui.component.Uploader({
        ....
        temlplate: {
           input: '<form enctype="multipart/form-data" id="formData" method="post">' +
