@@ -1,4 +1,4 @@
-You can test all features of file-uploader component using `node.js`. You must install [node.js](https://nodejs.org/en/).
+You can test all features of file-uploader component using `node.js`. You must install [node.js](https://nodejs.org/en/) before testing.
 
 ### Step 1. Clone or download a repository url.
 ```
