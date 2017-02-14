@@ -1,77 +1,190 @@
-### Load required files
+## Add dependency files
+
+To use a file-uploader component, you must include CSS and JavaScript files.
+Main bundling files can download from a `dist` folder in the repository.
+And this component has `jQuery` and `CodeSnippet` dependencies.
+
+
+#### CSS File
 
 ```html
-<!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta charset="UTF-8">
-    <title>Uploader page</title>
-    <script type="text/javascript" src="../bower_components/jquery/jquery.js"></script>
-    <script type="text/javascript" src="../bower_components/ne-code-snippet/code-snippet.js"></script>
-    <script type="text/javascript" src="../uploader.js"></script>
-</head>
-<body>
-</body>
-</html>
+<link rel="stylesheet" href="tui-component-file-uploader.css">
 ```
 
-If you use this component at x-domain environment, you have to prepare [helper page](https://github.nhnent.com/fe/component-uploader/wiki/Cross-Domain-helper-page).
-
-### Create uploader with options
+#### JS Files
 
 ```html
-<body>
-<div id="uploader"></div>
-<div id="list">
-    <div class="count">count : <strong id="file_count"></strong></div>
-    <div class="size">size : <strong id="size_count"></strong></div>
-    <ul id="files">
-    </ul>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="code-snippet.js"></script>
+<script type="text/javascript" src="tui-component-file-uploader.js"></script>
+```
+
+## Creat a file-uploader component
+
+### Step 1. Add a container element that a file-uploader component will be created.
+
+* Container element must include 2 essential elements and a optional element.
+  * File button : Read files from a local system. This element must set `name` property to request server.
+  * List container element : Append list item's view. This element must have a `tui-js-file-uploader-list` class name.
+  * Submit button (optional) : Send files to server. When using batch transfer, add this element.
+
+```html
+<div id="uploader">
+    <input type="file" name="userfile[]"> <!-- file button -->
+    <div class="tui-js-file-uploader-list"></div> <!-- list conatiner -->
+    <button type="submit">upload<button> <!-- submit button -->
 </div>
-</body>
 ```
 
-```javascript
-    var uploader = new tui.component.Uploader({
-        url: {
-            send: "http://fe.nhnent.com/etc/etc/uploader/uploader.php",
-            remove: "http://fe.nhnent.com/etc/etc/uploader/remove.php"
-        },
-        helper: {
-            url: 'http://10.77.34.126:8009/samples/response.html',
-            name: 'REDIRECT_URL'
-        },
-        resultTypeElementName: 'RESPONSE_TYPE',
-        formTarget: 'hiddenFrame',
-        callbackName: 'responseCallback',
-        listInfo: {
-            list: $('#files'),
-            count: $('#file_count'),
-            size: $('#size_count')
-        },
-        sizeunit: "KB",
-        separator: ';'
-    }, $('#uploader'));
+### Step 2. Create instance.
+
+Create an instance by passing the container element and option values as parameters.
+A container element is a `jQuery` element.
+
+* Create with container element and options
+```js
+var options = {
+    url: {
+        send: 'http://localhost:3000/upload',
+        remove: 'http://localhost:3000/remove'
+    }
+    isMultiple: true,
+    isBatchTransfer: false,
+    useFolder: false,
+    listUI: {
+        type: 'simple',
+        ...
+    }
+};
+
+var fileUploader = new tui.component.FileUploader($('uploader'), options);
 ```
 
-You can also use template options.
+Information about each option is as follows:
 
-```javascript
-    var uploader = new tui.component.Uploader({
-       ....
-       temlplate: {
-          input: '<form enctype="multipart/form-data" id="formData" method="post">' +
-                    '<input type="file" id="fileAttach" name="userfile[]" multiple="true" />' +
-                '</form>',
-           item : '<li class="filetypeDisplayClass">' + 
-                    '<spna class="fileicon {{filetype}}">{{filetype}}</spna>' +
-                    '<span class="file_name">{{filename}}</span>' +
-                    '<span class="file_size">{{filesize}}</span>' +
-                    '<button type="button" class="{{deleteButtonClassName}}">Delete</button>' +
-                '</li>'
-        }
-    };
+|Name|Type|Description|
+|---|---|---|
+|`url`|`object`|Server request urls|
+|`url.send`|`string`|To send files to server|
+|`[url.remove]`|`string`|To remove files on server (Using when transfer type is normal)|
+|`isMultiple`|`boolean`|Whether selecting multiple file or not|
+|`isBatchTransfer`|`boolean`|Whether using batch transfer or not|
+|`useFolder`|`boolean`|Whether the folder can be selected or not|
+|`listUI`|`object`|To set a list view|
+|`listUI.type`|`string`|List view type (`simple` or `table`)|
+|`[listUI.item]`|`string`|List item's template when using list type is `simple`|
+|`[listUI.columnList]`|`array.<object>`|List item's template when using list type is `table`|
+
+#### How to use the `listUI` option
+
+`listUI` option is used to easily set a list view.
+`item` or `columnList` property can change list item's template.
+
+* Simple list view customzing
+```js
+{
+    ...
+    listUI: {
+        type: 'simple',
+        // default embeded template
+        // item: '<span class="tui-filename-area">' +
+        //           '<span class="tui-file-name">{{filename}}</span>' +
+        //           '<span class="tui-file-tail"> ({{filesize}})</span>' +
+        //       '</span>' +
+        //       '{{removeButton}}'
+        item: '{{removeButton}} {{filename}} | {{filesize}}'
+    }
+}
 ```
 
-Template is belong to server-side, because that has form element.<br>
-So you have to use right parameter matched with server.
+* Table list view customizing
+  * Each item of `columList` set table's elements. (`colgroup`, `thead`, `tbody`)
+```js
+{
+    ...
+    listUI: {
+        type: 'table',
+        // default embeded template
+        // columnList: [
+        //      {
+        //          header: '{{checkbox}}'
+        //          body: '{{checkbox}}',
+        //          width: '32'   
+        //      },
+        //      {
+        //          header: 'File Type',
+        //          body: '{{filetype}}',
+        //          width: 156
+        //      },
+        //      {
+        //          header: 'File Name',
+        //          body: '<span class="tui-filename-area">' +
+        //                    '<span class="tui-file-name">{{filename}}</span>' +
+        //                '</span>',
+        //          width: 362
+        //      },
+        //      {
+        //          header: 'File Size',
+        //          body: '{{filesize}}',
+        //          width: 146
+        //      }
+        // ]
+        columnList: [
+            {
+                header: ''
+                body: '{{removeButton}}',
+                width: '50'   
+            },
+            {
+                header: 'name',
+                body: '{{filename}}'
+            },
+            {
+                header: 'size',
+                body: '<span style="color:red;">{{filesize}}</span>'
+            }
+        ]
+    }
+}
+```
+
+Mustache template like `{{property}}` match file's data and make some contents.
+
+The available property values are:
+
+|Name|Matching value|
+|---|---|
+|`filename`|File name|
+|`filesize`|File size with unit|
+|`filetype`|File extension|
+|`checkbox`|Checkbox element|
+|`removeButton`|Remove button element|
+
+### Step 3. Apply a default CSS.
+
+To apply a default CSS normally, you need to add markup and class names as follows.
+If you want to apply styles to more elements such as delete or submit button, see example pages.
+
+* Simple list view
+```html
+<div id="uploader" class="tui-file-uploader">
+    <label class="tui-btn tui-btn-upload">
+        <span class="tui-btn-txt">Add files</span>
+        <input type="file" name="userfile[]" class="tui-input-file"> <!-- file button -->
+    </label>
+    <div class="tui-js-file-uploader-list"></div> <!-- list container -->
+</div>
+```
+
+* Table list view
+```html
+<div id="uploader" class="tui-file-uploader">
+    <label class="tui-btn tui-btn-upload">
+        <span class="tui-btn-txt">Add files</span>
+        <input type="file" name="userfile[]" class="tui-input-file"> <!-- file button -->
+    </label>
+    <div class="tui-js-file-uploader-list tui-file-uploader-area tui-has-scroll"></div> <!-- list container -->
+</div>
+```
+
+For more information, see [example pages] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).
