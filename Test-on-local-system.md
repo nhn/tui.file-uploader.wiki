@@ -12,7 +12,7 @@ npm i
 
 ### Step 3. Run node server.
 * Move to folder : `./server`
-* Create folder : `mkdir files`
+* Create folder : `mkdir files` (Sending files to server are saved on this folder)
 * Run server.
 ```
 node app.js
