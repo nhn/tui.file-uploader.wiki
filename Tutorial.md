@@ -19,7 +19,7 @@ And this component has `jQuery` and `CodeSnippet` dependencies.
 <script type="text/javascript" src="tui-component-file-uploader.js"></script>
 ```
 
-## Creat a file-uploader component
+## Create a file-uploader component
 
 ### Step 1. Add a container element that a file-uploader component will be created.
 
