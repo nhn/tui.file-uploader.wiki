@@ -1,1 +1,1 @@
-Welcome to the fe.component-file-uploader wiki!
+Welcome to the tui.component-file-uploader wiki!
