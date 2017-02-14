@@ -61,7 +61,7 @@
 
 * Old browser (IE8, 9)
   * Using `iframe` and `window.postMessage`
-  * Server respond by adding the following text to the original response data.
+  * Server response the following text adding to the original response data.
 ```js
 // Using node.js
 var messageTarget = req.body.messageTarget;
