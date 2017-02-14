@@ -64,16 +64,16 @@ Information about each option is as follows:
 
 |Name|Type|Description|
 |---|---|---|
-|`url`|`object`|Server request urls|
-|`url.send`|`string`|To send files to server|
-|`[url.remove]`|`string`|To remove files on server (Using when transfer type is normal)|
-|`isMultiple`|`boolean`|Whether selecting multiple file or not|
-|`isBatchTransfer`|`boolean`|Whether using batch transfer or not|
-|`useFolder`|`boolean`|Whether the folder can be selected or not|
-|`listUI`|`object`|To set a list view|
-|`listUI.type`|`string`|List view type (`simple` or `table`)|
-|`[listUI.item]`|`string`|List item's template when using list type is `simple`|
-|`[listUI.columnList]`|`array.<object>`|List item's template when using list type is `table`|
+|`url`|`{object}`|Server request urls|
+|`url.send`|`{string}`|To send files to server|
+|`[url.remove]`|`{string}`|To remove files on server (Using when transfer type is normal)|
+|`isMultiple`|`{boolean}`|Whether selecting multiple file or not|
+|`isBatchTransfer`|`{boolean}`|Whether using batch transfer or not|
+|`useFolder`|`{boolean}`|Whether the folder can be selected or not|
+|`listUI`|`{object}`|To set a list view|
+|`listUI.type`|`{string}`|List view type (`simple` or `table`)|
+|`[listUI.item]`|`{string}`|List item's template when using list type is `simple`|
+|`[listUI.columnList]`|`{array.<object>}`|List item's template when using list type is `table`|
 
 #### How to use the `listUI` option
 
