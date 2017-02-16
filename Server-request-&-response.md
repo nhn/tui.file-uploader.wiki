@@ -57,7 +57,7 @@
 }
 ```
 
-### CORS (Cross-Origin resource Sharing)
+### CORS (Cross-Origin Resource Sharing)
 
 * Modern browser
   * Set `header`
