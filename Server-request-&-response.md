@@ -96,7 +96,7 @@ res.send(
        <title>Upload Result</title>
     </head>
     <body>
-        <script type="text/javascript" class="code-js">
+        <script type="text/javascript">
             var queries = window.location.search.slice(1);
             document.body.innerHTML = decodeURIComponent(queries);
         </script>
