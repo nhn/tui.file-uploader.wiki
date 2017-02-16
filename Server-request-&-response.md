@@ -1,16 +1,16 @@
 ### Request & response method accroding to browser
 
-* Old browser (IE8, 9)
-  * send
-    * request : `post`, submit `HTML form`
-    * response : `jsonp`
-  * remove
-    * request : `get`
-    * response : `jsonp`
 * Modern browser
   * send
     * request : `post`, send to `FormData` object
     * response : `json`
+  * remove
+    * request : `get`
+    * response : `jsonp`
+* Old browser (IE8, 9)
+  * send
+    * request : `post`, submit `HTML form`
+    * response : `jsonp`
   * remove
     * request : `get`
     * response : `jsonp`
@@ -59,9 +59,17 @@
 
 ### CORS (Cross-Origin resource Sharing)
 
+* Modern browser
+  * Set `header`
+```js
+// Using node.js
+res.header('Access-Control-Allow-Origin', '*');
+res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+```
+
 * Old browser (IE8, 9)
   * Using `iframe` and `window.postMessage`
-  * Server response the following text adding to the original response data.
+  * The server responses the text adding to the original response data.
 ```js
 // Using node.js
 var messageTarget = req.body.messageTarget;
@@ -76,10 +84,31 @@ res.send(
 );
 ```
 
-* Modern browser
-  * Set `header`
+* IE7
+  * Using the helper page. The helper page looks like this:
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       <meta charset="UTF-8">
+       <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+       <META HTTP-EQUIV="Expires" CONTENT="-1">
+       <title>Upload Result</title>
+    </head>
+    <body>
+        <script type="text/javascript" class="code-js">
+            var queries = window.location.search.slice(1);
+            document.body.innerHTML = decodeURIComponent(queries);
+        </script>
+    </body>
+</html>
+
+```
+  * The server should redirect to a helper page with the original response data as parameters.
 ```js
 // Using node.js
-res.header('Access-Control-Allow-Origin', '*');
-res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+var redirectURL = req.body.redirectURL;
+var responseData = encodeURIComponent(responseData);
+
+res.redirect(redirectURL + '?' + responseData);
 ```
