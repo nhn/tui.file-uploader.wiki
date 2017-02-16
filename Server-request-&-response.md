@@ -1,4 +1,4 @@
-### Request & response method accroding to browser
+### Server request & response method accroding to browser
 
 * Modern browser
   * send
