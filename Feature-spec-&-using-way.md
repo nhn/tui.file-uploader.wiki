@@ -70,7 +70,7 @@
 ## Using in IE7 (Optional)
 
 A file-uploader component is possible to send files in IE7.
-But a file-uploader component's default CSS can't use normally in IE7.
+But a default CSS can't use normally in IE7.
 So in IE7, CSS should be implemented on the service.
 
 And CORS for IE7 must also be handled by server. The following option is used.
