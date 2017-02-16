@@ -84,7 +84,7 @@ res.send(
 );
 ```
 
-* IE7
+* Old browser (IE7)
   * Using the helper page. The helper page looks like this:
 ```html
 <!DOCTYPE html>
