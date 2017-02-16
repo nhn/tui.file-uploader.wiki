@@ -66,3 +66,18 @@
   * Local file's information is displayed as a list before requesting server.
   * Files that have completed server request are removed from the list view.
   * IE8 and 9 don't provide file size information.
+
+## Using on IE7 (Optional)
+
+A file-uploader component is possible to send files on IE7.
+But a file-uploader component's default CSS can't use normally in IE7.
+So in IE7, CSS should be implemented on the service.
+
+And CORS for IE7 must also be handled by server. The following option is used.
+Refer to [the following tutorial](https://github.com/nhnent/tui.component.file-uploader/wiki/Server-request-&-response) for information about the page set to `redirectURL` option.
+
+```js
+{
+    redirectURL: 'http://localhost:8080/examples/result.html'
+}
+```
