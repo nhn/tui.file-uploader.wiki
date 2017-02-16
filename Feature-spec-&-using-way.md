@@ -74,7 +74,7 @@ But a file-uploader component's default CSS can't use normally in IE7.
 So in IE7, CSS should be implemented on the service.
 
 And CORS for IE7 must also be handled by server. The following option is used.
-Refer to [the following tutorial](https://github.com/nhnent/tui.component.file-uploader/wiki/Server-request-&-response) for information about the page set to `redirectURL` option.
+Refer to [server request & response tutorial](https://github.com/nhnent/tui.component.file-uploader/wiki/Server-request-&-response) for information about the page set to `redirectURL` option.
 
 ```js
 {
