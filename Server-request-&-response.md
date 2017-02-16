@@ -7,7 +7,7 @@
   * remove
     * request : `get`
     * response : `jsonp`
-* Old browser (IE8, 9)
+* Old browser (IE7~9)
   * send
     * request : `post`, submit `HTML form`
     * response : `jsonp`
