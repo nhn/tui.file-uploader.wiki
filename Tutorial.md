@@ -48,6 +48,7 @@ var options = {
         send: 'http://localhost:3000/upload',
         remove: 'http://localhost:3000/remove'
     }
+    redirectURL: 'http://localhost:8080/examples/result.html',
     isMultiple: true,
     isBatchTransfer: false,
     useFolder: false,
@@ -67,6 +68,7 @@ Information about each option is as follows:
 |`url`|`{object}`|Server request urls|
 |`url.send`|`{string}`|To send files to server|
 |`[url.remove]`|`{string}`|To remove files on server (Using when transfer type is normal)|
+|`[redirectURL]`|`{string}`|This option is only used in IE7 for CORS|
 |`isMultiple`|`{boolean}`|Whether selecting multiple file or not|
 |`isBatchTransfer`|`{boolean}`|Whether using batch transfer or not|
 |`useFolder`|`{boolean}`|Whether the folder can be selected or not|
